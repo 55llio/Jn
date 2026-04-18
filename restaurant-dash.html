@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المطعم | لا تهدرها</title>
+
+    <!-- خطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- خريطة -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        :root {
+            --orange: #ff7a00;
+            --green: #2e7d32;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            background: #f5f5f5;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #1e1e1e;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+        }
+
+        .logo-small {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .sidebar li:hover {
+            background: #333;
+        }
+
+        .active {
+            background: var(--orange);
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .hidden { display: none; }
+
+        .add-food-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .grid-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+        .notif-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .comp-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .competitors-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <img src="la-tahderha.jpg" class="logo-small" alt="شعار">
+
+        <ul>
+            <li id="btn-add" class="active" onclick="showSection('add')">📦 إضافة فائض</li>
+            <li id="btn-track" onclick="showSection('track')">🚚 تتبع المندوب</li>
+            <li id="btn-fin" onclick="showSection('fin')">💰 الاستدامة</li>
+            <hr>
+            <li onclick="location.href='index.html'">🏠 الرئيسية</li>
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <main class="content">
+
+        <!-- إضافة -->
+        <div id="add">
+            <div class="add-food-card">
+                <h3>نشر فائض طعام</h3>
+                <form onsubmit="publishFood(); return false;" class="grid-form">
+                    <input id="name" placeholder="اسم الوجبة" required>
+                    <select id="type">
+                        <option>وجبات مطبوخة</option>
+                        <option>مخبوزات</option>
+                        <option>سلطات</option>
+                    </select>
+                    <input id="price" type="number" placeholder="السعر">
+                    <button class="btn-primary">نشر</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- تتبع -->
+        <div id="track" class="hidden">
+            <h2 class="section-title">تتبع المندوب</h2>
+            <div class="notif-box">🚚 المندوب في الطريق</div>
+            <div id="map" style="height:400px;"></div>
+        </div>
+
+        <!-- استدامة -->
+        <div id="fin" class="hidden">
+            <h2 class="section-title">الإحصائيات</h2>
+            <div class="competitors-grid">
+                <div class="comp-card">
+                    <h3>عدد الوجبات</h3>
+                    <p id="meals">0</p>
+                </div>
+                <div class="comp-card">
+                    <h3>القيمة</h3>
+                    <p id="money">0 ريال</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        function showSection(sec) {
+            document.getElementById('add').classList.add('hidden');
+            document.getElementById('track').classList.add('hidden');
+            document.getElementById('fin').classList.add('hidden');
+
+            document.getElementById(sec).classList.remove('hidden');
+
+            if (sec === 'track') {
+                setTimeout(() => map.invalidateSize(), 200);
+            }
+
+            updateStats();
+        }
+
+        function publishFood() {
+            let name = document.getElementById('name').value;
+            let price = document.getElementById('price').value || 0;
+
+            let data = JSON.parse(localStorage.getItem('food')) || [];
+            data.push({ name, price });
+
+            localStorage.setItem('food', JSON.stringify(data));
+
+            alert("تم النشر ✅");
+            document.querySelector('form').reset();
+            updateStats();
+        }
+
+        function updateStats() {
+            let data = JSON.parse(localStorage.getItem('food')) || [];
+            document.getElementById('meals').innerText = data.length;
+
+            let total = data.reduce((s, i) => s + Number(i.price || 10), 0);
+            document.getElementById('money').innerText = total + " ريال";
+        }
+
+        // خريطة
+        var map = L.map('map').setView([21.5433, 39.1728], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        L.marker([21.54, 39.17]).addTo(map);
+
+        updateStats();
+    </script>
+
+</body>
+</html>

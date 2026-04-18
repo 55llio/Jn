@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة لا تهدرها | الرئيسية</title>
+
+    <!-- الخط -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        /* Navbar */
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            width: 120px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .btn-login {
+            background: #ff7a00;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(to left, #fff, #f3f3f3);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px; /* هذا حل مشكلة التداخل */
+        }
+
+        .btn-primary-orange {
+            background: #ff7a00;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-primary-orange:hover {
+            background: #e66b00;
+        }
+
+        /* About Section */
+        .about {
+            background: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .about h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            color: #555;
+            line-height: 1.8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container navbar">
+            <img src="la-tahderha.jpg" class="logo" alt="شعار لا تهدرها">
+
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">المنافسون والميزات</a></li>
+                <li><a href="#" class="btn-login">دخول / تسجيل</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <h1>كل لقمة لها قيمة</h1>
+            <p>نربط فائض الطعام من مطاعم جدة بالمحتاجين بطريقة ذكية وسريعة</p>
+
+            <a href="#" class="btn-primary-orange">ابدأ الآن مجانًا</a>
+        </div>
+    </header>
+
+    <!-- About -->
+    <section class="about">
+        <div class="container">
+            <h2>من نحن</h2>
+            <p>
+                منصة "لا تهدرها" هي مبادرة تقنية تهدف إلى تقليل هدر الطعام في مدينة جدة
+                من خلال ربط المطاعم التي لديها فائض من الطعام مع الجمعيات الخيرية
+                والأفراد المحتاجين. نؤمن أن كل وجبة يمكن أن تصنع فرقًا، ونسعى لبناء
+                مجتمع أكثر وعيًا واستدامة.
+            </p>
+        </div>
+    </section>
+
+</body>
+</html>
